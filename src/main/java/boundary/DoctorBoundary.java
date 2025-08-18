@@ -28,7 +28,7 @@ public class DoctorBoundary {
         do {
             System.out.println("\n=== Doctor Management Module ===");
             System.out.println("1. List All Doctors");
-            System.out.println("2. Add New Doctor");              // ✅ NEW
+            System.out.println("2. Add New Doctor");        
             System.out.println("3. Find Doctor by ID");
             System.out.println("4. Update Doctor Schedule");
             System.out.println("5. Report: List Doctors by Specialty");
@@ -41,7 +41,7 @@ public class DoctorBoundary {
                     System.out.println(doctorControl.listAllDoctors());
                     break;
                 case 2:
-                    addDoctorMenu(); // ✅ NEW
+                    addDoctorMenu(); 
                     break;
                 case 3:
                     System.out.print("Enter Doctor ID: ");
@@ -66,7 +66,7 @@ public class DoctorBoundary {
         } while (choice != 0);
     }
 
-    // ===== Helper menu for adding doctor =====
+
     private void addDoctorMenu() {
         System.out.print("Enter Doctor ID: ");
         String id = sc.nextLine();
