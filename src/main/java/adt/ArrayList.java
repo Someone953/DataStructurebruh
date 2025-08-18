@@ -1,111 +1,132 @@
+/*
+ * To change this license header, choose License Headers in Project Properties.
+ * To change this template file, choose Tools | Templates
+ * and open the template in the editor.
+ */
 package adt;
 
-@SuppressWarnings("unchecked")
-public class ArrayList<T> implements ListInterface<T> {
+/**
+ *
+ * @author Ethan
 
-    private T[] array; 
-    private int numberOfEntries;
+ */
+
+
+public class ArrayList<T> implements ListInterface<T> {
+    private T[] array;
+    private int size;
     private static final int DEFAULT_CAPACITY = 10;
 
+    @SuppressWarnings("unchecked")
     public ArrayList() {
-        this(DEFAULT_CAPACITY);
-    }
-
-    public ArrayList(int initialCapacity) {
-        if (initialCapacity < 2) initialCapacity = 2;
-        array = (T[]) new Object[initialCapacity + 1]; 
-        numberOfEntries = 0;
+        array = (T[]) new Object[DEFAULT_CAPACITY];
+        size = 0;
     }
 
     @Override
-    public boolean add(T newEntry) {
-        ensureCapacity();
-        array[++numberOfEntries] = newEntry;
-        return true;
-    }
-
-    @Override
-    public boolean add(int newPosition, T newEntry) {
-        if (!isValidAddPosition(newPosition)) return false;
-        ensureCapacity();
-        for (int i = numberOfEntries; i >= newPosition; i--) {
-            array[i + 1] = array[i];
+    public void add(T item) {
+        if (size == array.length) {
+            resize();
         }
-        array[newPosition] = newEntry;
-        numberOfEntries++;
-        return true;
+        array[size++] = item;
     }
 
     @Override
-    public T remove(int givenPosition) {
-        if (!isValidPosition(givenPosition)) return null;
-        T result = array[givenPosition];
-        for (int i = givenPosition; i < numberOfEntries; i++) {
-            array[i] = array[i + 1];
+    public T get(int index) {
+        if (index < 0 || index >= size) {
+            throw new IndexOutOfBoundsException("Index: " + index);
         }
-        array[numberOfEntries] = null;
-        numberOfEntries--;
-        return result;
+        return array[index];
     }
 
     @Override
-    public T replace(int givenPosition, T newEntry) {
-        if (!isValidPosition(givenPosition)) return null;
-        T old = array[givenPosition];
-        array[givenPosition] = newEntry;
-        return old;
-    }
-
-    @Override
-    public T getEntry(int givenPosition) {
-        if (!isValidPosition(givenPosition)) return null;
-        return array[givenPosition];
-    }
-
-    @Override
-    public boolean contains(T anEntry) {
-        for (int i = 1; i <= numberOfEntries; i++) {
-            if (array[i].equals(anEntry)) return true;
+    public boolean remove(T item) {
+        for (int i = 0; i < size; i++) {
+            if (array[i].equals(item)) {
+                for (int j = i; j < size - 1; j++) {
+                    array[j] = array[j + 1];
+                }
+                array[--size] = null;
+                return true;
+            }
         }
         return false;
     }
 
     @Override
-    public int getNumberOfEntries() {
-        return numberOfEntries;
+    public int size() {
+        return size;
     }
 
     @Override
     public boolean isEmpty() {
-        return numberOfEntries == 0;
-    }
-
-    @Override
-    public boolean isFull() {
-        return numberOfEntries >= array.length - 1;
+        return size == 0;
     }
 
     @Override
     public void clear() {
-        for (int i = 1; i <= numberOfEntries; i++) array[i] = null;
-        numberOfEntries = 0;
+        for (int i = 0; i < size; i++) {
+            array[i] = null;
+        }
+        size = 0;
     }
 
-   
-    private boolean isValidPosition(int position) {
-        return position >= 1 && position <= numberOfEntries;
+    @Override
+    public ListInterface<T> getIterator() {
+        return new ArrayListIterator<>(this);
     }
 
-    private boolean isValidAddPosition(int position) {
-        return position >= 1 && position <= numberOfEntries + 1;
+    @SuppressWarnings("unchecked")
+    private void resize() {
+        T[] newArray = (T[]) new Object[array.length * 2];
+        for (int i = 0; i < size; i++) {
+            newArray[i] = array[i];
+        }
+        array = newArray;
     }
 
-    private void ensureCapacity() {
-        if (!isFull()) return;
-        T[] old = array;
-        array = (T[]) new Object[(old.length - 1) * 2 + 1]; 
-        for (int i = 1; i <= numberOfEntries; i++) {
-            array[i] = old[i];
+    private static class ArrayListIterator<T> implements ListInterface<T> {
+        private ArrayList<T> list;
+        private int currentIndex;
+
+        public ArrayListIterator(ArrayList<T> list) {
+            this.list = list;
+            this.currentIndex = 0;
+        }
+
+        @Override
+        public void add(T item) {
+            list.add(item);
+        }
+
+        @Override
+        public T get(int index) {
+            return list.get(index);
+        }
+
+        @Override
+        public boolean remove(T item) {
+            return list.remove(item);
+        }
+
+        @Override
+        public int size() {
+            return list.size();
+        }
+
+        @Override
+        public boolean isEmpty() {
+            return list.isEmpty();
+        }
+
+        @Override
+        public void clear() {
+            list.clear();
+        }
+
+        @Override
+        public ListInterface<T> getIterator() {
+            return this;
         }
     }
 }

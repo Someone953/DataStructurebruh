@@ -1,1 +1,20 @@
-package adt;public interface ListInterface<T> {    boolean add(T newEntry);                     // Add at end    boolean add(int position, T newEntry);       // Insert at specific position    T remove(int position);                      // Remove item    T replace(int position, T newEntry);         // Replace item    T getEntry(int position);                    // Get item    boolean contains(T anEntry);                 // Check if exists    int getNumberOfEntries();                    // Size    boolean isEmpty();                           // Empty?    boolean isFull();                            // Full? (array only)    void clear();                                // Remove all}
+/*
+ * To change this license header, choose License Headers in Project Properties.
+ * To change this template file, choose Tools | Templates
+ * and open the template in the editor.
+ */
+package adt;
+
+/**
+ *
+*/
+
+public interface ListInterface<T> {
+    void add(T item);
+    T get(int index);
+    boolean remove(T item);
+    int size();
+    boolean isEmpty();
+    void clear();
+    ListInterface<T> getIterator();
+}
